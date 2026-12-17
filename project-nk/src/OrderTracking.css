@@ -1,0 +1,125 @@
+body {
+    background-color: #eef2f6;
+    font-family: sans-serif;
+    color: #3d1421;
+    margin: 0;
+}
+
+.wrap {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.search {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: 2px solid #ccd5df;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+.empty {
+    text-align: center;
+    color: grey;
+}
+
+.order {
+    margin-top: 24px;
+}
+
+.hero {
+    background-color: #14213d;
+    color: white;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.hero h2,
+.hero p {
+    margin: 0;
+}
+
+.product-img {
+    font-size: 44px;
+    background-color: white;
+    border-radius: 14px;
+    padding: 12px;
+}
+
+.badge {
+    background-color: #2e9e6b;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    text-transform: capitalize;
+}
+
+.card {
+    background-color: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 14px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+}
+
+.grid small {
+    display: block;
+    color: grey;
+}
+
+.timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.step {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 18px;
+    color: grey;
+}
+
+.step h4,
+.step p {
+    margin: 0;
+}
+
+.dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid #ccd5df;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.step.done {
+    color: #14213d;
+}
+
+.step.done .dot {
+    background-color: #2e9e6b;
+    border-color: #2e9e6b;
+    color: white;
+}
+
+.step.current {
+    color: #14213d;
+}
+
+.step.current .dot {
+    border-color: #2a6f97;
+    color: #2a6f97;
+}

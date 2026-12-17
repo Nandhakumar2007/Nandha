@@ -1,0 +1,116 @@
+/* body {
+    background-color: rgb(214, 214, 78);
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+.box {
+    border: 3px solid black;
+    width: fit-content;
+    padding: 25px;
+    margin: 30px auto;
+    background-color:whitesmoke;
+}
+
+h1 {
+    color: #2b0918;
+    text-align: center;
+}
+
+
+input {
+    margin-bottom: 10px;
+    padding: 4px;
+    text-align: center;
+    justify-content: center;
+    margin-left: 10px;
+
+}
+input:focus{
+    border:#2563eb;
+}
+
+button {
+    margin-top: 5px;
+    padding: 4px 12px;
+    background-color: aqua;
+}
+
+ */
+
+
+ 
+body {
+    background-color: antiquewhite;
+    /* background-image:  url('./college.png.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh; */
+}
+
+
+.box {
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    width: 340px;              
+    padding: 20px 25px;
+    margin-top: 20px;
+    margin-left: auto;         
+    margin-right: 50px;        
+}
+
+
+
+h1 {
+    font-size: 16px;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+h2 {
+    font-size: 15px;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+label {
+    display: inline-block;
+    width: 85px;
+    font-weight: 600;
+    color: #334155;
+}
+
+input {
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    outline: none;
+    width: 200px;
+}
+
+
+input:focus {
+    border-color: #2563eb;
+}
+
+button {
+    /* margin-top: 15px;
+    padding: 10px 20px;
+    width: 100%; */
+    background-color: #2563eb;
+    /* color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer; */
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
