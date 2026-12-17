@@ -237,7 +237,9 @@ const express = require("express");
 const cors = require("cors");
 
 const app = express();
-app.use(cors());
+app.use(cors({
+  origin:[]
+}));
 app.use(express.json());
 
 
@@ -286,9 +288,3 @@ app.put("/:id", (req, res) => {
 });
 
 app.listen(5000, () => console.log("Server running on 5000"));
-git init
-git add project-nk
-git commit -m "first commit"
-git branch -M main
-git remote add origin https://github.com/Nandhakumar2007/Nandha.git
-git push -u origin main
