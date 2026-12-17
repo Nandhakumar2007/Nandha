@@ -1,4 +1,4 @@
-import {React,useState} from 'react'
+import React,{useState} from 'react'
 const Task=()=>{
     const[task,setTask]=useState([])
     const[completed,SetCompleted]=useState([])

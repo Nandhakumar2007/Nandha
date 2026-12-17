@@ -1,4 +1,4 @@
-import {React,useState} from 'react'
+import React,{useState} from 'react'
 function Header(){
     const[status,setStatus]=useState("");
     const Ctime=new Date().toLocaleTimeString();

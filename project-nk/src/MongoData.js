@@ -1,4 +1,4 @@
-import {React,useState} from 'react'
+import React,{useState} from 'react'
 import axios from 'axios'
 const MongoData=()=>{
    const[name,setName]=useState({name:"",email:"",password:""})

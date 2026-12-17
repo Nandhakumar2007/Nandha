@@ -1,4 +1,4 @@
-import {React,useState} from 'react'
+import React,{useState} from 'react'
 
 const Character=()=>{
     const[theme,setTheme]=useState("white")
