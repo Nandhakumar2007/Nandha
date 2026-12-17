@@ -238,7 +238,7 @@ const cors = require("cors");
 
 const app = express();
 app.use(cors({
-  origin:[]
+  origin:["https://nandhakumar.vercel.app/"]
 }));
 app.use(express.json());
 
