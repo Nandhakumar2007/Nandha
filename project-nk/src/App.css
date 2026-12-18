@@ -974,3 +974,32 @@ footer h2 {
     padding: 45px 6%;
   }
 } */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: violet;
+  text-align: center;
+  margin: auto;
+  border: 60px;
+}
+.hii{
+  background-color:red;
+}
+.hello{
+  background-color: yellow;
+}
+.bye{
+  background-color: blue;
+}
+
+
+
+button{
+  background-color: yellowgreen;
+}

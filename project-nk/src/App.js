@@ -51,36 +51,52 @@
 
 // // export default App;
 
-
-import React,{useState} from 'react';
-import Chip from './Chip'
-import OrderTracking from './OrderTracking'
-import MongoData from './MongoData'
-import Register from './Register'
-import Admission from './Admission';
-import DataSharing from './DataSharing'
-import Admin from './Admin'
-import Dashboard1 from './Dashboard1';
-//import Project1 from './Project1';
-
-//import Hm from './Hm';
+import React, { useState } from "react";
+import Dashboard1 from "./Dashboard1";
+import './App.css'
 
 function App() {
-  const[page,setPage]=useState("")
-  return (
-    <div>
-      <button onClick={() => setPage("admin")}>Admin</button>
-      <button onClick={() => setPage("dashboard")}>Dashboard</button>
-      <button onClick={() => setPage("track")}>Order Tracking</button>
+  return(
+    <>
+    <Dashboard1/>
+    </>
+//   const [page, setPage] = useState("admin");
 
-      <hr/>
+//   return (
+//     <Box sx={{ bgcolor: "#f1f3f6", minHeight: "100vh" }}>
+//       {/* Flipkart Style Blue Header */}
+//       <AppBar position="sticky" sx={{ bgcolor: "#2874f0" }}>
+//         <Toolbar>
+//           <Typography variant="h6" fontWeight="bold" sx={{ flexGrow: 1 }}>
+// import { AppBar, Toolbar, Typography, Button, Box } from "@mui/material";
+// import StorefrontIcon from "@mui/icons-material/Storefront";
+// import Admin from "./Admin";
+// import OrderTracking from "./OrderTracking";
+// import Dashboard1 from './Dashboard1'
+// im/             <StorefrontIcon sx={{ verticalAlign: "middle", mr: 1 }} />
+//             My E-Commerce
+//           </Typography>
 
-      {page === "admin" && <Admin />}
-      {page === "dashboard" && <Dashboard1 />}
-      {page === "track" && <OrderTracking />}
-    </div>
+//           <Button color="inherit" onClick={() => setPage("admin")}>
+//             Admin
+//           </Button>
+//           <Button color="inherit" onClick={() => setPage("tracking")}>
+//             Track Order
+//           </Button>
+//           <button color="inherit" onClick={()=> setPage("board")}>
+//             Dashboard1
+//           </button>
+//         </Toolbar>
+//       </AppBar>
+
+//       {/* Switch Pages */}
+//       {page === "admin" && <Admin />}
+//       {page === "tracking" && <OrderTracking />}
+//       {page=="board"&&<Dashboard1/>}
+//     </Box>
   );
 }
+
 
 
 export default App;

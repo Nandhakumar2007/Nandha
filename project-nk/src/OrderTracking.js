@@ -155,15 +155,27 @@
 
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import { Paper, TextField, Typography, Card, CardContent } from "@mui/material";
+
+const sampleOrders = [
+  { id: 1, prod_id: 101, name: "Samsung Galaxy M14", category: "Mobiles", price: 12999, stock: 15, Loc: "Chennai", status: "Delivered" },
+  { id: 2, prod_id: 102, name: "boAt Rockerz 450", category: "Electronics", price: 1499, stock: 30, Loc: "Erode", status: "Shipped" },
+  { id: 3, prod_id: 103, name: "HP Pavilion Laptop", category: "Laptops", price: 54999, stock: 8, Loc: "Coimbatore", status: "Out for Delivery" },
+  { id: 4, prod_id: 104, name: "Nike Running Shoes", category: "Fashion", price: 2999, stock: 20, Loc: "Salem", status: "Processing" },
+  { id: 5, prod_id: 105, name: "Noise Smart Watch", category: "Accessories", price: 1999, stock: 25, Loc: "Madurai", status: "Shipped" }
+];
 
 const OrderTracking = () => {
-  const [orders, setOrders] = useState([]);
+  const [orders, setOrders] = useState(sampleOrders);
   const [search, setSearch] = useState("");
 
   useEffect(() => {
-    axios
-      .get("http://localhost:5000/")
-      .then((res) => setOrders(res.data))
+    axios.get("http://localhost:5000/")
+      .then((res) => {
+        if (res.data.length > 0) {
+          setOrders([...sampleOrders, ...res.data]);
+        }
+      })
       .catch((err) => console.log(err));
   }, []);
 
@@ -172,30 +184,36 @@ const OrderTracking = () => {
   );
 
   return (
-    <div className="box">
-      <h1>🚚 TRACK ORDER</h1>
+    <Paper sx={{ maxWidth: 450, mx: "auto", mt: 4, p: 3 }}>
+      <Typography variant="h5" gutterBottom>🚚 TRACK ORDER</Typography>
 
-      Order ID :{" "}
-      <input
-        placeholder="Enter Order ID (e.g. 101)"
+      <TextField
+        fullWidth
+        label="Enter Order ID (101 - 105)"
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
 
-      {search !== "" && result.length === 0 && <p>No order found!</p>}
+      {search !== "" && result.length === 0 && (
+        <Typography sx={{ mt: 2 }}>No order found!</Typography>
+      )}
 
       {search !== "" &&
         result.map((i) => (
-          <div key={i.id} style={{ border: "1px solid black", padding: "10px", marginTop: "15px" }}>
-            <h3>📦 {i.name} (ID #{i.prod_id})</h3>
-            <p>Category : {i.category}</p>
-            <p>Price : ₹{i.price}</p>
-            <p>Stock : {i.stock}</p>
-            <p>Location : {i.Loc}</p>
-            <p><strong>Status : {i.status}</strong></p>
-          </div>
+          <Card key={i.id || i.prod_id} sx={{ mt: 2, bgcolor: "#f9f9f9" }}>
+            <CardContent>
+              <Typography variant="h6">📦 {i.name} (ID #{i.prod_id})</Typography>
+              <Typography>Category : {i.category}</Typography>
+              <Typography>Price : ₹{i.price}</Typography>
+              <Typography>Stock : {i.stock}</Typography>
+              <Typography>Location : {i.Loc}</Typography>
+              <Typography fontWeight="bold" color="primary">
+                Status : {i.status || "Order Placed"}
+              </Typography>
+            </CardContent>
+          </Card>
         ))}
-    </div>
+    </Paper>
   );
 };
 

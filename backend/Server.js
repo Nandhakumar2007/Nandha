@@ -229,62 +229,44 @@
 //    res.json(prod)
 //  } )
 
-
-
-
-
 const express = require("express");
 const cors = require("cors");
-
 const app = express();
-app.use(cors({
-  origin:["https://nandhakumar.vercel.app/"]
-}));
+
+app.use(cors());
 app.use(express.json());
-
-
-let orders = [
-  {
-    orderID: 1,
-    orderName:"nandha",
-    orderCategory:"Headphone",
-    orderPrice:"500",
-    orderStock:"7",
-    orderLoc:"chennai"
-  },
-  {
-    orderID: 2,
-    orderName:"selva",
-    orderCategory:"Mouse",
-    orderPrice:"800",
-    orderStock:"9",
-    orderLoc:"Bangluru"
-  },
-  {
-    orderID: 3,
-    orderName:"Ram",
-    orderCategory:"Radio",
-    orderPrice:"1500",
-    orderStock:"5",
-    orderLoc:"Salem"
-  },
-];
-
-
-app.get("/", (req, res) => {
-  res.json(orders);
+app.listen(5000, () => {
+  console.log("Server running on http://localhost:5000");
 });
 
-app.post("/", (req, res) => {
-  const newOrder = { id: Date.now(), ...req.body };
-  orders.push(newOrder);
-  res.json(newOrder);
+
+let data=[
+  { expense_id:1, name:"Briyani", category:"Food", price: 150 },
+  { expense_id:2, name:"Ball", category:"Sports", price: 50 },
+]
+
+
+app.get("/",(req,res)=>{
+  res.json(data);
 });
 
-app.put("/:id", (req, res) => {
-  const id = Number(req.params.id);
-  orders = orders.map((i) =>(i.id === id ? { ...i, ...req.body } : i));
-  res.json({ ok: true });
+app.post("/add",(req,res)=>{
+  data.push(req.body);
+  res.json(data);
 });
 
-app.listen(5000, () => console.log("Server running on 5000"));
+
+app.put("/update/:id",(req,res)=>{
+  const id=Number(req.params.id);
+  data = data.map((item) =>
+    item.expense_id===id?{ ...item, ...req.body, expense_id: id }:item
+  );
+  res.json(data);
+});
+
+app.delete("/delete/:id",(req,res)=>{
+  const id=Number(req.params.id);
+  data=data.filter((item)=>item.expense_id !==id);
+  res.json(data);
+});
+
